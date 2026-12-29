@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {normalize,providers} from '../supabase/functions/sync-feeds/providers.mjs';
+test('normalization rejects non-HTTPS URLs and missing ids',()=>{assert.equal(normalize('hdx','dataset',{id:'a',title:'x',url:'javascript:alert(1)'}),null);assert.equal(normalize('hdx','dataset',{title:'x',url:'https://example.invalid'}),null);const x=normalize('hdx','dataset',{id:'a',title:'<b>Example</b>',url:'https://example.invalid',language:'ta'});assert.equal(x.title,'Example');assert.equal(x.source_language,'ta')});
+test('unconfigured protected sources do not activate',()=>{assert.deepEqual(providers(()=> '').map(x=>x[0]),['hdx']);assert.deepEqual(providers(k=>k==='RELIEFWEB_APPNAME'?'approved-name':'').map(x=>x[0]),['reliefweb','hdx'])});
