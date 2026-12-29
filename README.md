@@ -1,3 +1,7 @@
+# IMPORTANT — V3 Sri Lanka local upgrade
+
+Read [UPGRADE-V3.md](UPGRADE-V3.md) first. For V2 installations run only 004. The older V2 API instructions below are historical and no longer activate global feeds. For a fresh setup apply 001, 003 and 004, then 002 after registration.
+
 # JANORA — Connecting Hearts. Creating Opportunities.
 
 Sri Lanka-focused volunteer discovery and management application. This is the real application source for an empty, new JANORA installation. The application contains **no demo accounts, mock listings or simulated authentication**. Actual users, organizations and activities are stored in Supabase once it has been configured.

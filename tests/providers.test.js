@@ -1,4 +1,6 @@
 import {test} from 'node:test';import assert from 'node:assert/strict';
-import {normalize,providers} from '../supabase/functions/sync-feeds/providers.mjs';
+import {normalize,providers,localItems} from '../supabase/functions/sync-feeds/providers.mjs';
 test('normalization rejects non-HTTPS URLs and missing ids',()=>{assert.equal(normalize('hdx','dataset',{id:'a',title:'x',url:'javascript:alert(1)'}),null);assert.equal(normalize('hdx','dataset',{title:'x',url:'https://example.invalid'}),null);const x=normalize('hdx','dataset',{id:'a',title:'<b>Example</b>',url:'https://example.invalid',language:'ta'});assert.equal(x.title,'Example');assert.equal(x.source_language,'ta')});
-test('unconfigured protected sources do not activate',()=>{assert.deepEqual(providers(()=> '').map(x=>x[0]),['hdx']);assert.deepEqual(providers(k=>k==='RELIEFWEB_APPNAME'?'approved-name':'').map(x=>x[0]),['reliefweb','hdx'])});
+test('unconfigured protected sources do not activate',()=>{assert.deepEqual(providers(()=> '').map(x=>x[0]),[]);assert.deepEqual(providers(k=>k==='JANORA_SARVODAYA_URL'?'https://example.invalid/feed':'').map(x=>x[0]),['sarvodaya'])});
+
+test('local feeds require Sri Lankan district and approved reuse',()=>{const x={id:'a',title:'Test',url:'https://example.invalid/item',country:'LKA',district:'Gampaha',public_reuse_allowed:true};assert.equal(localItems('sarvodaya','volunteer',[x,{...x,country:'GBR'},{...x,district:'Paris'},{...x,public_reuse_allowed:false}]).length,1);assert.equal(localItems('cityvoice','community_issue',[{...x,summary:'Private information'}])[0].summary,'')});

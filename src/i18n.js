@@ -18,6 +18,10 @@ Organizations|සංවිධාන|அமைப்புகள்
 Community needs|ප්‍රජා අවශ්‍යතා|சமூகத் தேவைகள்
 Dashboard|පාලක පුවරුව|கட்டுப்பாட்டுப் பலகை
 Log in|පිවිසෙන්න|உள்நுழை
+Continue with Google|Google සමඟ ඉදිරියට යන්න|Google மூலம் தொடரவும்
+Or continue with|නැතහොත් ඉදිරියට යන්න|அல்லது தொடரவும்
+New Google accounts start as volunteers. Continue only if you agree to the privacy and safeguarding guidelines.|නව Google ගිණුම් ස්වේච්ඡා සේවකයන් ලෙස ආරම්භ වේ. පෞද්ගලිකත්ව හා ආරක්ෂණ මාර්ගෝපදේශ පිළිගන්නේ නම් පමණක් ඉදිරියට යන්න.|புதிய Google கணக்குகள் தன்னார்வலர்களாகத் தொடங்கும். தனியுரிமை மற்றும் பாதுகாப்பு வழிகாட்டுதல்களை ஏற்றால் மட்டும் தொடரவும்.
+Google sign-in was not completed. Try again.|Google පිවිසුම සම්පූර්ණ නොවීය. නැවත උත්සාහ කරන්න.|Google உள்நுழைவு நிறைவடையவில்லை. மீண்டும் முயற்சிக்கவும்.
 Join JANORA|JANORA සමඟ එක්වන්න|JANORA உடன் இணைக
 Sign out|ඉවත් වන්න|வெளியேறு
 Volunteer|ස්වේච්ඡා සේවකයා|தன்னார்வலர்
@@ -300,6 +304,28 @@ Ratnapura|රත්නපුර|இரத்தினபுரி
 Trincomalee|ත්‍රිකුණාමලය|திருகோணமலை
 Vavuniya|වවුනියාව|வவுனியா
 Sri Lanka|ශ්‍රී ලංකාව|இலங்கை
+My requests|මගේ ඉල්ලීම්|என் கோரிக்கைகள்
+Community review|ප්‍රජා ඉල්ලීම් සමාලෝචනය|சமூகக் கோரிக்கை மதிப்பாய்வு
+Community request|ප්‍රජා ඉල්ලීම|சமூகக் கோரிக்கை
+Community requests|ප්‍රජා ඉල්ලීම්|சமூகக் கோரிக்கைகள்
+Public service issues|පොදු සේවා ගැටලු|பொதுச் சேவைச் சிக்கல்கள்
+Submit a request|ඉල්ලීමක් යවන්න|கோரிக்கையைச் சமர்ப்பி
+Request type|ඉල්ලීම් වර්ගය|கோரிக்கை வகை
+Review community request|ප්‍රජා ඉල්ලීම සමාලෝචනය|சமூகக் கோரிக்கையை மதிப்பாய்வு செய்
+Education support|අධ්‍යාපන සහාය|கல்வி ஆதரவு
+Community events|ප්‍රජා වැඩසටහන්|சமூக நிகழ்வுகள்
+Environmental awareness|පරිසර දැනුවත් කිරීම|சுற்றுச்சூழல் விழிப்புணர்வு
+Accessibility|ප්‍රවේශ පහසුකම්|அணுகல்தன்மை
+Public cleanliness|පොදු පිරිසිදුකම|பொது தூய்மை
+Public facility concern|පොදු පහසුකම් ගැටලුව|பொது வசதிச் சிக்கல்
+Local community requests and authorized Sri Lankan sources.|දේශීය ප්‍රජා ඉල්ලීම් හා අවසර ලත් ශ්‍රී ලංකා මූලාශ්‍ර.|உள்ளூர் சமூகக் கோரிக்கைகள் மற்றும் அங்கீகரிக்கப்பட்ட இலங்கை மூலங்கள்.
+No approved local requests.|අනුමත දේශීය ඉල්ලීම් නැත.|அங்கீகரிக்கப்பட்ட உள்ளூர் கோரிக்கைகள் இல்லை.
+No authorized local API feeds configured.|අවසර ලත් දේශීය API මූලාශ්‍ර තවම සකසා නැත.|அங்கீகரிக்கப்பட்ட உள்ளூர் API மூலங்கள் அமைக்கப்படவில்லை.
+I checked privacy, safety and relevance.|පෞද්ගලිකත්වය, ආරක්ෂාව සහ අදාළත්වය පරීක්ෂා කළෙමි.|தனியுரிமை, பாதுகாப்பு, பொருத்தத்தைச் சரிபார்த்தேன்.
+I verified the local source, reuse permission, safety and privacy.|දේශීය මූලාශ්‍රය, නැවත භාවිත අවසරය, ආරක්ෂාව සහ පෞද්ගලිකත්වය පරීක්ෂා කළෙමි.|உள்ளூர் மூலம், மறுபயன்பாட்டு அனுமதி, பாதுகாப்பு, தனியுரிமையைச் சரிபார்த்தேன்.
+I confirm this is safe, suitable for public review, and contains no private information.|මෙය ආරක්ෂිත බවත් පොදු සමාලෝචනයට සුදුසු බවත් පෞද්ගලික තොරතුරු නොමැති බවත් තහවුරු කරමි.|இது பாதுகாப்பானது, பொது மதிப்பாய்வுக்கு ஏற்றது, தனிப்பட்ட தகவல்கள் இல்லை என்பதை உறுதிப்படுத்துகிறேன்.
+Refer public service issues to the responsible authority.|පොදු සේවා ගැටලු අදාළ බලධාරියාට යොමු කරන්න.|பொதுச் சேவைச் சிக்கல்களைப் பொறுப்பான அதிகாரியிடம் தெரிவிக்கவும்.
+Contact a verified organization for supervised volunteering.|අධීක්ෂිත ස්වේච්ඡා සේවයට තහවුරු කළ සංවිධානයක් අමතන්න.|மேற்பார்வையுடன் தன்னார்வ சேவைக்கு சரிபார்க்கப்பட்ட அமைப்பை அணுகவும்.
 Original language|මුල් භාෂාව|மூல மொழி
 Optional content translations|අමතර අන්තර්ගත පරිවර්තන|விருப்ப உள்ளடக்க மொழிபெயர்ப்புகள்
 Opportunity title|අවස්ථා මාතෘකාව|வாய்ப்புத் தலைப்பு

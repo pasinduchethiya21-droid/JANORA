@@ -10,24 +10,27 @@ const must=()=>{if(!supabase)throw new Error('JANORA has not been connected to S
 export const rpc=async(name,args={})=>unwrap(await must().rpc(name,args));
 export async function fetchRows(makeQuery,max=10000){let rows=[];for(let start=0;start<max;start+=500){const batch=unwrap(await makeQuery().range(start,Math.min(start+499,max-1)))||[];rows.push(...batch);if(batch.length<500)break}return rows}
 async function photos(rows){const paths=[...new Set(rows.map(e=>e.photo_path).filter(Boolean))];if(!paths.length)return rows;const urls=new Map();for(let i=0;i<paths.length;i+=100){const {data}=await must().storage.from('opportunity-photos').createSignedUrls(paths.slice(i,i+100),900);for(const x of data||[])if(x.signedUrl&&!x.error)urls.set(x.path,x.signedUrl)}return rows.map(e=>({...e,photo_url:urls.get(e.photo_path)||''}))}
-export async function getPublicData(){const s=must();const [orgs,items,external]=await Promise.all([
+export async function getPublicData(){const s=must();const [orgs,items,external,community]=await Promise.all([
  fetchRows(()=>s.from('organizations').select('*').eq('status','verified').order('name').order('id')),
  fetchRows(()=>s.from('opportunities').select('*').eq('status','published').gte('activity_date',today()).or('closing_date.is.null,closing_date.gte.'+today()).order('activity_date').order('id')),
- fetchRows(()=>s.from('external_items').select('*').eq('status','approved').order('last_seen',{ascending:false}).order('id'),1000)
-]);return {orgs,external,events:await photos(visibleListings(items,orgs))}}
+ fetchRows(()=>s.from('external_items').select('*').eq('status','approved').in('provider',['mankiwwa','cityvoice','sarvodaya','voicefoundation','vforce','localngo']).or('expires_at.is.null,expires_at.gt.'+new Date().toISOString()).order('last_seen',{ascending:false}).order('id'),1000),
+ rpc('public_community_requests')
+]);return {orgs,external,community,events:await photos(visibleListings(items,orgs))}}
 export async function getAccount(user){const s=must();const profile=unwrap(await s.from('profiles').select('*').eq('id',user.id).single());const admin=Boolean(unwrap(await s.rpc('is_admin')));const role=admin?'admin':profile.role;
- const result={profile,role,ownOrg:null,mine:[],inquiries:[],saved:[],allOrgs:[],allEvents:[],reports:[],users:[],audit:[],externalQueue:[],feedRuns:[]};
+ const result={profile,role,ownOrg:null,mine:[],inquiries:[],saved:[],allOrgs:[],allEvents:[],reports:[],users:[],audit:[],externalQueue:[],feedRuns:[],myRequests:[],requestQueue:[]};
  if(profile.suspended)return result;
+ result.myRequests=await fetchRows(()=>s.from('community_requests').select('*').eq('author_id',user.id).order('created_at',{ascending:false}).order('id'),500);
  if(role==='admin'){
-  const [allOrgs,allEvents,reports,users,audit,externalQueue,feedRuns]=await Promise.all([
+  const [allOrgs,allEvents,reports,users,audit,externalQueue,feedRuns,requestQueue]=await Promise.all([
    fetchRows(()=>s.from('organizations').select('*').order('created_at',{ascending:false}).order('id')),
    fetchRows(()=>s.from('opportunities').select('*').order('created_at',{ascending:false}).order('id')),
    fetchRows(()=>s.from('reports').select('*').order('created_at',{ascending:false}).order('id')),
    fetchRows(()=>s.from('profiles').select('*').order('created_at',{ascending:false}).order('id')),
    fetchRows(()=>s.from('audit_logs').select('*').order('id',{ascending:false}),1000),
  fetchRows(()=>s.from('external_items').select('*').order('last_seen',{ascending:false}).order('id'),1000),
- fetchRows(()=>s.from('feed_runs').select('*').order('id',{ascending:false}),50)
-  ]);Object.assign(result,{allOrgs,allEvents:await photos(allEvents),reports,users,audit,externalQueue,feedRuns});
+ fetchRows(()=>s.from('feed_runs').select('*').order('id',{ascending:false}),50),
+ fetchRows(()=>s.from('community_requests').select('*').order('created_at',{ascending:false}).order('id'),1000)
+  ]);Object.assign(result,{allOrgs,allEvents:await photos(allEvents),reports,users,audit,externalQueue,feedRuns,requestQueue});
  }else if(role==='organization'){
   result.ownOrg=unwrap(await s.from('organizations').select('*').eq('owner_id',user.id).single());
   const [mine,inquiries]=await Promise.all([fetchRows(()=>s.from('opportunities').select('*').eq('organization_id',result.ownOrg.id).order('created_at',{ascending:false}).order('id')),rpc('my_inquiries')]);
@@ -47,3 +50,6 @@ export async function updatePassword(password){return unwrap(await must().auth.u
 export async function signout(){return unwrap(await must().auth.signOut())}
 
 export async function syncFeeds(){return unwrap(await must().functions.invoke('sync-feeds',{body:{}}))}
+
+// Google OAuth uses the existing Supabase PKCE client. Client secret stays in Supabase.
+export async function signInGoogle(){return unwrap(await must().auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}}))}
