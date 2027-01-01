@@ -1,4 +1,26 @@
-const rows=`Skip to content|අන්තර්ගතයට යන්න|உள்ளடக்கத்திற்குச் செல்
+const rows=`Map location|සිතියමේ ස්ථානය|வரைபட இடம்
+District overview|දිස්ත්‍රික්කයේ දළ දසුන|மாவட்டப் பொதுக் காட்சி
+View district map|දිස්ත්‍රික් සිතියම බලන්න|மாவட்ட வரைபடத்தைக் காண்க
+Approximate area|දළ ප්‍රදේශය|தோராயமான பகுதி
+Public meeting location|පොදු රැස්වීම් ස්ථානය|பொதுச் சந்திப்பு இடம்
+Approved public venue|අනුමත පොදු ස්ථානය|அங்கீகரிக்கப்பட்ட பொது இடம்
+Open Google Maps|Google Maps විවෘත කරන්න|Google Maps திறக்கவும்
+Directions|මාර්ග උපදෙස්|வழிகாட்டுதல்
+Use OpenStreetMap instead|ඒ වෙනුවට OpenStreetMap භාවිත කරන්න|அதற்குப் பதிலாக OpenStreetMap பயன்படுத்தவும்
+Map location unavailable. Check the published address or district.|සිතියම් ස්ථානය නොමැත. පළ කළ ලිපිනය හෝ දිස්ත්‍රික්කය බලන්න.|வரைபட இடம் கிடைக்கவில்லை. வெளியிடப்பட்ட முகவரி அல்லது மாவட்டத்தைச் சரிபார்க்கவும்.
+The map shows the district only, not the requester’s address or exact location.|සිතියම පෙන්වන්නේ දිස්ත්‍රික්කය පමණි; ඉල්ලුම්කරුගේ ලිපිනය හෝ නිශ්චිත ස්ථානය නොවේ.|வரைபடம் மாவட்டத்தை மட்டுமே காட்டுகிறது; கோரிக்கையாளரின் முகவரி அல்லது துல்லியமான இடத்தைக் காட்டாது.
+Confirm the approved public meeting venue with the organization before travelling.|ගමන් කිරීමට පෙර අනුමත පොදු රැස්වීම් ස්ථානය සංවිධානය සමඟ තහවුරු කරගන්න.|பயணத்திற்கு முன் அங்கீகரிக்கப்பட்ட பொதுச் சந்திப்பு இடத்தை அமைப்புடன் உறுதிப்படுத்தவும்.
+Choose a public map location|පොදු සිතියම් ස්ථානයක් තෝරන්න|பொது வரைபட இடத்தைத் தேர்ந்தெடுக்கவும்
+Search venue in Google Maps|Google Maps හි ස්ථානය සොයන්න|Google Maps இல் இடத்தைத் தேடவும்
+Latitude, longitude|අක්ෂාංශ, දේශාංශ|அட்சரேகை, தீர்க்கரேகை
+Use coordinates|ඛණ්ඩාංක භාවිත කරන්න|ஆயங்களைப் பயன்படுத்தவும்
+Preview location|ස්ථානය පෙරදසුන් කරන්න|இடத்தை முன்னோட்டமிடவும்
+Enter valid Sri Lankan latitude and longitude separated by a comma.|වලංගු ශ්‍රී ලාංකික අක්ෂාංශය හා දේශාංශය කොමාවකින් වෙන් කර ඇතුළත් කරන්න.|செல்லுபடியாகும் இலங்கை அட்சரேகையையும் தீர்க்கரேகையையும் காற்புள்ளியால் பிரித்து உள்ளிடவும்.
+Coordinates updated. Save the form to keep this location.|ඛණ්ඩාංක යාවත්කාලීන විය. ස්ථානය තබා ගැනීමට පෝරමය සුරකින්න.|ஆயங்கள் புதுப்பிக்கப்பட்டன. இடத்தைச் சேமிக்க படிவத்தைச் சேமிக்கவும்.
+Approved requests show only the selected district on the map. Do not share home coordinates.|අනුමත ඉල්ලීම් සිතියමේ පෙන්වන්නේ තෝරාගත් දිස්ත්‍රික්කය පමණි. නිවසේ ඛණ්ඩාංක බෙදා නොගන්න.|அங்கீகரிக்கப்பட்ட கோரிக்கைகள் தேர்ந்தெடுத்த மாவட்டத்தை மட்டுமே காட்டும். வீட்டு ஆயங்களைப் பகிர வேண்டாம்.
+Only published public venues can be mapped.|පළ කර ඇති පොදු ස්ථාන පමණක් සිතියම්ගත කළ හැක.|வெளியிடப்பட்ட பொது இடங்களை மட்டுமே வரைபடத்தில் காட்ட முடியும்.
+Search for an approved public venue in Google Maps. Copy its latitude and longitude, paste them below, then preview and save the form. Never enter a private home or sensitive institution location.|Google Maps හි අනුමත පොදු ස්ථානයක් සොයන්න. එහි අක්ෂාංශය සහ දේශාංශය පිටපත් කර පහත අලවා, පෙරදසුන බලා පෝරමය සුරකින්න. පෞද්ගලික නිවසක් හෝ සංවේදී ආයතනයක ස්ථානයක් ඇතුළත් නොකරන්න.|Google Maps இல் அங்கீகரிக்கப்பட்ட பொது இடத்தைத் தேடுங்கள். அதன் அட்சரேகை மற்றும் தீர்க்கரேகையை நகலெடுத்து கீழே ஒட்டி முன்னோட்டமிட்டு படிவத்தைச் சேமியுங்கள். தனிப்பட்ட வீடு அல்லது பாதுகாக்கப்பட்ட நிறுவனத்தின் இருப்பிடத்தை உள்ளிட வேண்டாம்.
+Skip to content|අන්තර්ගතයට යන්න|உள்ளடக்கத்திற்குச் செல்
 Explore|සොයා බලන්න|ஆராயுங்கள்
 Preferences|අභිරුචි|விருப்பத்தேர்வுகள்
 Get involved|සම්බන්ධ වන්න|பங்கேற்கவும்
