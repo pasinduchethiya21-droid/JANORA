@@ -43,13 +43,9 @@ export async function getAccount(user){const s=must();const profile=unwrap(await
 }
 export async function uploadPhoto(file,user){if(!file||!file.size)return null;const extensions={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};if(!extensions[file.type]||file.size>5242880)throw new Error('Choose a JPEG, PNG or WebP image up to 5 MB.');const path=user.id+'/'+crypto.randomUUID()+'.'+extensions[file.type];unwrap(await must().storage.from('opportunity-photos').upload(path,file,{upsert:false,contentType:file.type}));return path;}
 export async function removeOrphanPhoto(path){if(path)await must().storage.from('opportunity-photos').remove([path]);}
-export async function signup({email,password,display_name,role}){return unwrap(await must().auth.signUp({email,password,options:{data:{display_name,role},emailRedirectTo:window.location.origin+window.location.pathname}}))}
-export async function signin({email,password}){return unwrap(await must().auth.signInWithPassword({email,password}))}
-export async function sendReset(email){return unwrap(await must().auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname}))}
-export async function updatePassword(password){return unwrap(await must().auth.updateUser({password}))}
 export async function signout(){return unwrap(await must().auth.signOut())}
 
 export async function syncFeeds(){return unwrap(await must().functions.invoke('sync-feeds',{body:{}}))}
 
 // Google OAuth uses the existing Supabase PKCE client. Client secret stays in Supabase.
-export async function signInGoogle(){return unwrap(await must().auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname}}))}
+export async function signInGoogle(){return unwrap(await must().auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+window.location.pathname,queryParams:{prompt:'select_account'}}}))}

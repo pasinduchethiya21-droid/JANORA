@@ -411,7 +411,20 @@ Draft saved.|කෙටුම්පත සුරැකිණි.|வரைவு 
 Submitted for administrator review.|පරිපාලක සමාලෝචනයට යැවිණි.|நிர்வாகி மதிப்பாய்வுக்கு அனுப்பப்பட்டது.
 Report submitted privately.|වාර්තාව පෞද්ගලිකව යැවිණි.|புகார் தனிப்பட்ட முறையில் சமர்ப்பிக்கப்பட்டது.
 Opportunity saved.|අවස්ථාව සුරැකිණි.|வாய்ப்பு சேமிக்கப்பட்டது.
-Bookmark removed.|සුරැකුම ඉවත් කරන ලදී.|புத்தகக்குறி நீக்கப்பட்டது.`;
+Bookmark removed.|සුරැකුම ඉවත් කරන ලදී.|புத்தகக்குறி நீக்கப்பட்டது.
+No JANORA password or email confirmation link is needed.|JANORA මුරපදයක් හෝ ඊමේල් තහවුරු කිරීමේ සබැඳියක් අවශ්‍ය නැත.|JANORA கடவுச்சொல் அல்லது மின்னஞ்சல் உறுதிப்படுத்தல் இணைப்பு தேவையில்லை.
+Register an organization|සංවිධානයක් ලියාපදිංචි කරන්න|ஒரு அமைப்பைப் பதிவு செய்யுங்கள்
+Your organization must be verified before publishing opportunities.|අවස්ථා ප්‍රකාශයට පත් කිරීමට පෙර ඔබේ සංවිධානය සත්‍යාපනය කළ යුතුය.|வாய்ப்புகளை வெளியிடுவதற்கு முன் உங்கள் அமைப்பு சரிபார்க்கப்பட வேண்டும்.
+I am authorized to represent this organization and understand that administrator verification is required.|මෙම සංවිධානය නියෝජනය කිරීමට මට අවසර ඇති අතර පරිපාලක සත්‍යාපනය අවශ්‍ය බව මම දනිමි.|இந்த அமைப்பைப் பிரதிநிதித்துவப்படுத்த எனக்கு அதிகாரம் உள்ளது; நிர்வாகியின் சரிபார்ப்பு தேவை என்பதைப் புரிந்துகொள்கிறேன்.
+Represent a community organization? Complete an organization profile for review.|ප්‍රජා සංවිධානයක් නියෝජනය කරනවාද? සමාලෝචනයට සංවිධාන පැතිකඩ සම්පූර්ණ කරන්න.|சமூக அமைப்பைப் பிரதிநிதித்துவப்படுத்துகிறீர்களா? மதிப்பாய்வுக்காக அமைப்பின் சுயவிவரத்தை நிறைவு செய்யுங்கள்.
+Organization account created. Complete your profile for verification.|සංවිධාන ගිණුම සාදන ලදී. සත්‍යාපනය සඳහා පැතිකඩ සම්පූර්ණ කරන්න.|அமைப்புக் கணக்கு உருவாக்கப்பட்டது. சரிபார்ப்புக்காக உங்கள் சுயவிவரத்தை நிறைவு செய்யுங்கள்.
+Use a separate Google account for your organization if you have existing volunteer activity.|ඔබට දැනට ස්වේච්ඡා ක්‍රියාකාරකම් තිබේ නම් සංවිධානය සඳහා වෙනම Google ගිණුමක් භාවිත කරන්න.|ஏற்கெனவே தன்னார்வச் செயல்பாடுகள் இருந்தால் உங்கள் அமைப்புக்குத் தனி Google கணக்கைப் பயன்படுத்துங்கள்.
+A confirmed Google account is required.|තහවුරු කළ Google ගිණුමක් අවශ්‍යයි.|உறுதிப்படுத்தப்பட்ட Google கணக்கு தேவை.
+Organization authorization confirmation required.|සංවිධානය නියෝජනය කිරීමේ බලය තහවුරු කළ යුතුය.|அமைப்பை பிரதிநிதித்துவப்படுத்தும் அதிகாரத்தை உறுதிப்படுத்த வேண்டும்.
+Enter an organization name of 1 to 100 characters.|අක්ෂර 1 සිට 100 දක්වා සංවිධාන නාමයක් ඇතුළත් කරන්න.|1 முதல் 100 எழுத்துகள் வரை அமைப்பின் பெயரை உள்ளிடுங்கள்.
+Administrator accounts cannot change account type.|පරිපාලක ගිණුම්වල වර්ගය වෙනස් කළ නොහැක.|நிர்வாகிக் கணக்குகளின் வகையை மாற்ற முடியாது.
+Please accept the privacy and safeguarding guidelines.|පෞද්ගලිකත්ව සහ ආරක්ෂණ මාර්ගෝපදේශ පිළිගන්න.|தனியுரிமை மற்றும் பாதுகாப்பு வழிகாட்டுதல்களை ஏற்கவும்.
+Organization name|සංවිධානයේ නම|அமைப்பின் பெயர்`;
 const entries=new Map(rows.split('\n').map(line=>{const [en,si,ta]=line.split('|');return [en,{si,ta}]}));
 let lang=localStorage.getItem('janora-language')||'en';if(!['en','si','ta'].includes(lang))lang='en';document.documentElement.lang=lang;
 export const language=()=>lang;
